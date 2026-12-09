@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ch1: cargo run",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source ~/.cargo/env && cd ${workspaceFolder}/tg-rcore-tutorial-ch1 && cargo run"],
+      "problemMatcher": []
+    },
+    {
+      "label": "ch1: cargo build",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source ~/.cargo/env && cd ${workspaceFolder}/tg-rcore-tutorial-ch1 && cargo build"],
+      "problemMatcher": []
+    },
+    {
+      "label": "ch3: cargo run",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source ~/.cargo/env && cd ${workspaceFolder}/tg-rcore-tutorial-ch3 && cargo run"],
+      "problemMatcher": []
+    },
+    {
+      "label": "rustlings: list",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source ~/.cargo/env && cd ~/Rustlings && rustlings list"],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+运行 ch8 基础测试...
+[1m[92m     Removed[0m 0 files
+[0;33m────────── cargo run 输出 ──────────[0m
+[0;33mcargo run 超时: 400s（TIMEOUT_SEC）[0m
+[1m[92m   Compiling[0m proc-macro2 v1.0.106
+[1m[92m   Compiling[0m quote v1.0.45
+[1m[92m   Compiling[0m proc-macro2 v1.0.106
+[1m[92m   Compiling[0m quote v1.0.45
+[1m[92m   Compiling[0m unicode-ident v1.0.24
+[1m[92m   Compiling[0m unicode-ident v1.0.24
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m serde_core v1.0.228
+[1m[92m   Compiling[0m serde_core v1.0.228
+[1m[92m   Compiling[0m serde v1.0.228
+[1m[92m   Compiling[0m serde v1.0.228
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m spin v0.9.8
+[1m[92m   Compiling[0m spin v0.9.8
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m nb v1.1.0
+[1m[92m   Compiling[0m nb v1.1.0
+[1m[92m   Compiling[0m numeric-enum-macro v0.2.0
+[1m[92m   Compiling[0m numeric-enum-macro v0.2.0
+[1m[92m   Compiling[0m winnow v0.7.15
+[1m[92m   Compiling[0m winnow v0.7.15
+[1m[92m   Compiling[0m toml_write v0.1.2
+[1m[92m   Compiling[0m toml_write v0.1.2
+[1m[92m   Compiling[0m tg-rcore-tutorial-signal-defs v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-signal-defs)
+[1m[92m   Compiling[0m tg-rcore-tutorial-signal-defs v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-signal-defs)
+[1m[92m   Compiling[0m nb v0.1.3
+[1m[92m   Compiling[0m nb v0.1.3
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m riscv v0.10.1
+[1m[92m   Compiling[0m riscv v0.10.1
+[1m[92m   Compiling[0m void v1.0.2
+[1m[92m   Compiling[0m void v1.0.2
+[1m[92m   Compiling[0m bitflags v1.3.2
+[1m[92m   Compiling[0m bitflags v1.3.2
+[1m[92m   Compiling[0m indexmap v2.13.0
+[1m[92m   Compiling[0m indexmap v2.13.0
+[1m[92m   Compiling[0m cfg-if v1.0.4
+[1m[92m   Compiling[0m cfg-if v1.0.4
+[1m[92m   Compiling[0m log v0.4.29
+[1m[92m   Compiling[0m log v0.4.29
+[1m[92m   Compiling[0m syn v2.0.117
+[1m[92m   Compiling[0m syn v2.0.117
+[1m[92m   Compiling[0m page-table v0.0.6
+[1m[92m   Compiling[0m page-table v0.0.6
+[1m[92m   Compiling[0m tg-rcore-tutorial-easy-fs v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-easy-fs)
+[1m[92m   Compiling[0m tg-rcore-tutorial-easy-fs v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-easy-fs)
+[1m[92m   Compiling[0m embedded-hal v0.2.7
+[1m[92m   Compiling[0m embedded-hal v0.2.7
+[1m[92m   Compiling[0m tg-rcore-tutorial-kernel-context v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context)
+[1m[92m   Compiling[0m tg-rcore-tutorial-kernel-context v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context)
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `foreign::PortalText::copy_to` is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/multislot_portal.rs:51:9
+   [1m[94m|[0m
+[1m[94m51[0m [1m[94m|[0m         PORTAL_TEXT.copy_to(transit + sizeof!(Self));
+   [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/multislot_portal.rs:45:5
+   [1m[94m|[0m
+[1m[94m45[0m [1m[94m|[0m     pub unsafe fn init_transit(transit: usize, slots: usize) -> &'static mut Self {
+   [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+   [1m[94m= [0m[1mnote[0m: `#[warn(unsafe_op_in_unsafe_fn)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `foreign::PortalText::copy_to` is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/multislot_portal.rs:51:9
+   [1m[94m|[0m
+[1m[94m51[0m [1m[94m|[0m         PORTAL_TEXT.copy_to(transit + sizeof!(Self));
+   [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/multislot_portal.rs:45:5
+   [1m[94m|[0m
+[1m[94m45[0m [1m[94m|[0m     pub unsafe fn init_transit(transit: usize, slots: usize) -> &'static mut Self {
+   [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+   [1m[94m= [0m[1mnote[0m: `#[warn(unsafe_op_in_unsafe_fn)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+
+[1m[33mwarning[E0133][0m[1m: dereference of raw pointer is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/multislot_portal.rs:54:24
+   [1m[94m|[0m
+[1m[94m54[0m [1m[94m|[0m         let ans = &mut *(transit as *mut Self);
+   [1m[94m|[0m                        [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdereference of raw pointer[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+[1m[33mwarning[E0133][0m[1m: dereference of raw pointer is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/multislot_portal.rs:54:24
+   [1m[94m|[0m
+[1m[94m54[0m [1m[94m|[0m         let ans = &mut *(transit as *mut Self);
+   [1m[94m|[0m                        [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdereference of raw pointer[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+
+[1m[33mwarning[E0133][0m[1m: dereference of raw pointer is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:89:14
+   [1m[94m|[0m
+[1m[94m89[0m [1m[94m|[0m         &mut *((self.transit_address() + self.cache_offset(key.index())) as *mut _)
+   [1m[94m|[0m              [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdereference of raw pointer[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:86:5
+   [1m[94m|[0m
+[1m[94m86[0m [1m[94m|[0m     unsafe fn transit_cache(&mut self, key: impl SlotKey) -> &mut PortalCache {
+   [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+[1m[33mwarning[E0133][0m[1m: dereference of raw pointer is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:89:14
+   [1m[94m|[0m
+[1m[94m89[0m [1m[94m|[0m         &mut *((self.transit_address() + self.cache_offset(key.index())) as *mut _)
+   [1m[94m|[0m              [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdereference of raw pointer[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:86:5
+   [1m[94m|[0m
+[1m[94m86[0m [1m[94m|[0m     unsafe fn transit_cache(&mut self, key: impl SlotKey) -> &mut PortalCache {
+   [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `foreign::ForeignPortal::transit_entry` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:125:21
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m         let entry = portal.transit_entry();
+    [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:113:5
+    [1m[94m|[0m
+[1m[94m113[0m [1m[94m|[0m     pub unsafe fn execute(&mut self, portal: &mut impl ForeignPortal, key: impl SlotKey) -> usize {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `foreign::ForeignPortal::transit_cache` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:126:21
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m         let cache = portal.transit_cache(key);
+    [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `LocalContext::execute` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:138:23
+    [1m[94m|[0m
+[1m[94m138[0m [1m[94m|[0m         let sstatus = self.context.execute();
+    [1m[94m|[0m                       [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `foreign::ForeignPortal::transit_entry` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:125:21
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m         let entry = portal.transit_entry();
+    [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:113:5
+    [1m[94m|[0m
+[1m[94m113[0m [1m[94m|[0m     pub unsafe fn execute(&mut self, portal: &mut impl ForeignPortal, key: impl SlotKey) -> usize {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `foreign::ForeignPortal::transit_cache` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:126:21
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m         let cache = portal.transit_cache(key);
+    [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `LocalContext::execute` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:138:23
+    [1m[94m|[0m
+[1m[94m138[0m [1m[94m|[0m         let sstatus = self.context.execute();
+    [1m[94m|[0m                       [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `core::ptr::mut_ptr::<impl *mut T>::copy_from_nonoverlapping` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:231:9
+    [1m[94m|[0m
+[1m[94m231[0m [1m[94m|[0m         (address as *mut u16).copy_from_nonoverlapping(self.0.as_ptr(), self.0.len());
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:229:5
+    [1m[94m|[0m
+[1m[94m229[0m [1m[94m|[0m     pub unsafe fn copy_to(&self, address: usize) {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: use of inline assembly is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/lib.rs:157:13
+    [1m[94m|[0m
+[1m[94m157[0m [1m[94m|[0m [1m[33m/[0m             core::arch::asm!(
+[1m[94m158[0m [1m[94m|[0m [1m[33m|[0m                 "   csrrw {old_ss}, sscratch, {ctx}
+[1m[94m159[0m [1m[94m|[0m [1m[33m|[0m                     csrw  sepc    , {sepc}
+[1m[94m160[0m [1m[94m|[0m [1m[33m|[0m                     csrw  sstatus , {sstatus}
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m174[0m [1m[94m|[0m [1m[33m|[0m                 execute_naked = sym execute_naked,
+[1m[94m175[0m [1m[94m|[0m [1m[33m|[0m             );
+    [1m[94m|[0m [1m[33m|_____________^[0m [1m[33muse of inline assembly[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: inline assembly is entirely unchecked and can cause undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/lib.rs:146:5
+    [1m[94m|[0m
+[1m[94m146[0m [1m[94m|[0m     pub unsafe fn execute(&mut self) -> usize {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: dereference of raw pointer is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/lib.rs:178:13
+    [1m[94m|[0m
+[1m[94m178[0m [1m[94m|[0m             (*ctx_ptr).sepc = sepc;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^[0m [1m[33mdereference of raw pointer[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `core::ptr::mut_ptr::<impl *mut T>::copy_from_nonoverlapping` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:231:9
+    [1m[94m|[0m
+[1m[94m231[0m [1m[94m|[0m         (address as *mut u16).copy_from_nonoverlapping(self.0.as_ptr(), self.0.len());
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/foreign/mod.rs:229:5
+    [1m[94m|[0m
+[1m[94m229[0m [1m[94m|[0m     pub unsafe fn copy_to(&self, address: usize) {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: use of inline assembly is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/lib.rs:157:13
+    [1m[94m|[0m
+[1m[94m157[0m [1m[94m|[0m [1m[33m/[0m             core::arch::asm!(
+[1m[94m158[0m [1m[94m|[0m [1m[33m|[0m                 "   csrrw {old_ss}, sscratch, {ctx}
+[1m[94m159[0m [1m[94m|[0m [1m[33m|[0m                     csrw  sepc    , {sepc}
+[1m[94m160[0m [1m[94m|[0m [1m[33m|[0m                     csrw  sstatus , {sstatus}
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m174[0m [1m[94m|[0m [1m[33m|[0m                 execute_naked = sym execute_naked,
+[1m[94m175[0m [1m[94m|[0m [1m[33m|[0m             );
+    [1m[94m|[0m [1m[33m|_____________^[0m [1m[33muse of inline assembly[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: inline assembly is entirely unchecked and can cause undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/lib.rs:146:5
+    [1m[94m|[0m
+[1m[94m146[0m [1m[94m|[0m     pub unsafe fn execute(&mut self) -> usize {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: dereference of raw pointer is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-context/src/lib.rs:178:13
+    [1m[94m|[0m
+[1m[94m178[0m [1m[94m|[0m             (*ctx_ptr).sepc = sepc;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^[0m [1m[33mdereference of raw pointer[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1mFor more information about this error, try `rustc --explain E0133`.[0m
+[1mFor more information about this error, try `rustc --explain E0133`.[0m
+[1m[33mwarning[0m: `tg-rcore-tutorial-kernel-context` (lib) generated 9 warnings (run `cargo fix --lib -p tg-rcore-tutorial-kernel-context` to apply 5 suggestions)
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[33mwarning[0m: `tg-rcore-tutorial-kernel-context` (lib) generated 9 warnings (run `cargo fix --lib -p tg-rcore-tutorial-kernel-context` to apply 5 suggestions)
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[92m   Compiling[0m bit_field v0.10.3
+[1m[92m   Compiling[0m bit_field v0.10.3
+[1m[92m   Compiling[0m tg-rcore-tutorial-linker v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-linker)
+[1m[92m   Compiling[0m tg-rcore-tutorial-linker v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-linker)
+[1m[92m   Compiling[0m tg-rcore-tutorial-syscall v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-syscall)
+[1m[92m   Compiling[0m tg-rcore-tutorial-syscall v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-syscall)
+[1m[92m   Compiling[0m tg-rcore-tutorial-signal v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-signal)
+[1m[92m   Compiling[0m tg-rcore-tutorial-signal v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-signal)
+[1m[92m   Compiling[0m tg-rcore-tutorial-task-manage v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-task-manage)
+[1m[92m   Compiling[0m tg-rcore-tutorial-task-manage v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-task-manage)
+[1m[92m   Compiling[0m customizable-buddy v0.0.4
+[1m[92m   Compiling[0m customizable-buddy v0.0.4
+[1m[92m   Compiling[0m zero v0.1.3
+[1m[92m   Compiling[0m zero v0.1.3
+[1m[92m   Compiling[0m xmas-elf v0.8.0
+[1m[92m   Compiling[0m xmas-elf v0.8.0
+[1m[92m   Compiling[0m tg-rcore-tutorial-kernel-alloc v0.4.9 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc)
+[1m[92m   Compiling[0m tg-rcore-tutorial-kernel-alloc v0.4.9 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc)
+[1m[92m   Compiling[0m tg-rcore-tutorial-sync v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-sync)
+[1m[92m   Compiling[0m tg-rcore-tutorial-sync v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-sync)
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `customizable_buddy::BuddyAllocator::<N, O, B>::transfer` is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:89:5
+   [1m[94m|[0m
+[1m[94m89[0m [1m[94m|[0m     heap_mut().transfer(ptr, region.len());
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:85:1
+   [1m[94m|[0m
+[1m[94m85[0m [1m[94m|[0m pub unsafe fn transfer(region: &'static mut [u8]) {
+   [1m[94m|[0m [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+   [1m[94m= [0m[1mnote[0m: `#[warn(unsafe_op_in_unsafe_fn)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `customizable_buddy::BuddyAllocator::<N, O, B>::transfer` is unsafe and requires unsafe block[0m
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:89:5
+   [1m[94m|[0m
+[1m[94m89[0m [1m[94m|[0m     heap_mut().transfer(ptr, region.len());
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+  [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:85:1
+   [1m[94m|[0m
+[1m[94m85[0m [1m[94m|[0m pub unsafe fn transfer(region: &'static mut [u8]) {
+   [1m[94m|[0m [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+   [1m[94m= [0m[1mnote[0m: `#[warn(unsafe_op_in_unsafe_fn)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `customizable_buddy::BuddyAllocator::<N, O, B>::deallocate_layout` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:137:9
+    [1m[94m|[0m
+[1m[94m137[0m [1m[94m|[0m         heap_mut().deallocate_layout(NonNull::new(ptr).unwrap(), layout)
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:134:5
+    [1m[94m|[0m
+[1m[94m134[0m [1m[94m|[0m     unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[E0133][0m[1m: call to unsafe function `customizable_buddy::BuddyAllocator::<N, O, B>::deallocate_layout` is unsafe and requires unsafe block[0m
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:137:9
+    [1m[94m|[0m
+[1m[94m137[0m [1m[94m|[0m         heap_mut().deallocate_layout(NonNull::new(ptr).unwrap(), layout)
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mcall to unsafe function[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: consult the function's documentation for information on how to avoid undefined behavior
+[1m[92mnote[0m: an unsafe function restricts its caller, but its body is safe by default
+   [1m[94m--> [0m/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-alloc/src/lib.rs:134:5
+    [1m[94m|[0m
+[1m[94m134[0m [1m[94m|[0m     unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+    [1m[94m|[0m     [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+[1m[33mwarning[0m: `tg-rcore-tutorial-kernel-alloc` (lib) generated 2 warnings (run `cargo fix --lib -p tg-rcore-tutorial-kernel-alloc` to apply 2 suggestions)
+[1m[33mwarning[0m: `tg-rcore-tutorial-kernel-alloc` (lib) generated 2 warnings (run `cargo fix --lib -p tg-rcore-tutorial-kernel-alloc` to apply 2 suggestions)
+[1m[92m   Compiling[0m tg-rcore-tutorial-signal-impl v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-signal-impl)
+[1m[92m   Compiling[0m tg-rcore-tutorial-signal-impl v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-signal-impl)
+[1m[92m   Compiling[0m tg-rcore-tutorial-kernel-vm v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-vm)
+[1m[92m   Compiling[0m tg-rcore-tutorial-kernel-vm v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-kernel-vm)
+[1m[92m   Compiling[0m tg-rcore-tutorial-console v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-console)
+[1m[92m   Compiling[0m tg-rcore-tutorial-console v0.4.8 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-console)
+[1m[92m   Compiling[0m virtio-drivers v0.1.0
+[1m[92m   Compiling[0m virtio-drivers v0.1.0
+[1m[92m   Compiling[0m tg-rcore-tutorial-sbi v0.4.9 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-sbi)
+[1m[92m   Compiling[0m tg-rcore-tutorial-sbi v0.4.9 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-sbi)
+[1m[92m   Compiling[0m serde_derive v1.0.228
+[1m[92m   Compiling[0m serde_derive v1.0.228
+[1m[92m   Compiling[0m serde_spanned v0.6.9
+[1m[92m   Compiling[0m toml_datetime v0.6.11
+[1m[92m   Compiling[0m serde_spanned v0.6.9
+[1m[92m   Compiling[0m toml_datetime v0.6.11
+[1m[92m   Compiling[0m toml_edit v0.22.27
+[1m[92m   Compiling[0m toml_edit v0.22.27
+[1m[92m   Compiling[0m toml v0.8.23
+[1m[92m   Compiling[0m toml v0.8.23
+[1m[92m   Compiling[0m tg-rcore-tutorial-ch8 v0.4.11 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-ch8)
+[1m[92m   Compiling[0m tg-rcore-tutorial-ch8 v0.4.11 (/home/zhouhuijie1162/tg-rcore-tutorial/tg-rcore-tutorial-ch8)
+[1m[91merror[0m[1m: unused import: `VmMeta`[0m
+   [1m[94m--> [0msrc/main.rs:362:52
+    [1m[94m|[0m
+[1m[94m362[0m [1m[94m|[0m         page_table::{MmuMeta, Pte, VAddr, VmFlags, VmMeta, PPN, VPN},
+    [1m[94m|[0m                                                    [1m[91m^^^^^^[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: the lint level is defined here
+   [1m[94m--> [0msrc/main.rs:46:43
+    [1m[94m|[0m
+[1m[94m 46[0m [1m[94m|[0m #![cfg_attr(target_arch = "riscv64", deny(warnings, missing_docs))]
+    [1m[94m|[0m                                           [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: `#[deny(unused_imports)]` implied by `#[deny(warnings)]`
+
+[1m[91merror[0m[1m: unused import: `VmMeta`[0m
+   [1m[94m--> [0msrc/main.rs:362:52
+    [1m[94m|[0m
+[1m[94m362[0m [1m[94m|[0m         page_table::{MmuMeta, Pte, VAddr, VmFlags, VmMeta, PPN, VPN},
+    [1m[94m|[0m                                                    [1m[91m^^^^^^[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: the lint level is defined here
+   [1m[94m--> [0msrc/main.rs:46:43
+    [1m[94m|[0m
+[1m[94m 46[0m [1m[94m|[0m #![cfg_attr(target_arch = "riscv64", deny(warnings, missing_docs))]
+    [1m[94m|[0m                                           [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mnote[0m: `#[deny(unused_imports)]` implied by `#[deny(warnings)]`
+
+[1m[91merror[0m: could not compile `tg-rcore-tutorial-ch8` (bin "tg-rcore-tutorial-ch8") due to 1 previous error
+[1m[91merror[0m: could not compile `tg-rcore-tutorial-ch8` (bin "tg-rcore-tutorial-ch8") due to 1 previous error
+========== Testing ch8 base ==========
+Expected patterns: 20, Not expected: 2
+
+[FAIL] not found <Hello, world from user mode program!>
+[FAIL] not found <Test power_3 OK!>
+[FAIL] not found <Test power_5 OK!>
+[FAIL] not found <Test power_7 OK!>
+[FAIL] not found <Test write A OK!>
+[FAIL] not found <Test write B OK!>
+[FAIL] not found <Test write C OK!>
+[FAIL] not found <exit pass.>
+[FAIL] not found <hello child process!>
+[FAIL] not found <child process pid = (\d+), exit code = (\d+)>
+[FAIL] not found <forktest pass.>
+[FAIL] not found <file_test passed!>
+[FAIL] not found <pipetest passed!>
+[FAIL] not found <mpsc_sem passed!>
+[FAIL] not found <philosopher dining problem with mutex test passed!>
+[FAIL] not found <race adder using spin mutex test passed!>
+[FAIL] not found <sync_sem passed!>
+[FAIL] not found <test_condvar passed!>
+[FAIL] not found <threads with arg test passed!>
+[FAIL] not found <threads test passed!>
+[PASS] not found <FAIL: T.T>
+[PASS] not found <Test sbrk failed!>
+
+Test FAILED: 2/22
+
+[0;33m────────── 测试结果 ──────────[0m
+[0;31m✗ ch8 基础测试失败[0m
+[1m[92m     Removed[0m 494 files, 260.3MiB total

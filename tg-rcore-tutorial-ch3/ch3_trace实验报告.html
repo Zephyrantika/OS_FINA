@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ch3 系统调用 trace 实验报告</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #1f2328;
+    --muted: #57606a;
+    --line: #d0d7de;
+    --accent: #0969da;
+    --code-bg: #0d1117;
+    --code-ink: #c9d1d9;
+    --code-ln: #6e7681;
+    --hl: rgba(46, 160, 67, 0.22);
+    --hl-border: #2ea043;
+    --ok: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC",
+                 "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #1f3a5f 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 32px 36px;
+    box-shadow: 0 10px 30px rgba(13, 17, 23, 0.25);
+  }
+  header h1 { margin: 0 0 8px; font-size: 27px; letter-spacing: 0.5px; }
+  header p { margin: 4px 0; color: #c9d1d9; font-size: 14px; }
+  .badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+  }
+  .badge.ok { background: rgba(46,160,67,0.25); border-color: #2ea043; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 30px;
+    margin-top: 22px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.06);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+  h3 { margin: 26px 0 8px; font-size: 16.5px; color: var(--accent); }
+  p, li { font-size: 14.5px; }
+  .muted { color: var(--muted); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f0f3f6; font-weight: 600; }
+  td code, p code, li code {
+    background: #eff2f5;
+    border: 1px solid #e1e6ea;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    color: #0a3069;
+  }
+  /* 代码面板：模拟编辑器截图 */
+  .editor {
+    margin: 14px 0 8px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+    box-shadow: 0 6px 18px rgba(13, 17, 23, 0.22);
+  }
+  .editor .bar {
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    color: #c9d1d9;
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 12.5px;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .editor .bar .dots { letter-spacing: 4px; color: #8b949e; }
+  .editor pre {
+    margin: 0;
+    padding: 12px 0 14px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-x: auto;
+    tab-size: 4;
+    /* 行与行由 div 负责换行，这里关闭 pre 的空白保留，避免出现空行 */
+    white-space: normal;
+  }
+  .editor .row { display: flex; padding: 0 14px 0 0; }
+  .editor .ln {
+    flex: 0 0 52px;
+    text-align: right;
+    padding-right: 14px;
+    color: var(--code-ln);
+    user-select: none;
+  }
+  .editor .tx { white-space: pre; flex: 1; }
+  .editor .row.hl { background: var(--hl); border-left: 3px solid var(--hl-border); }
+  .editor .row.hl .ln { color: #7ee787; }
+  .todo { background: #fff8e5; border: 1px solid #e8d49a; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; }
+  .result {
+    background: #0d1117;
+    color: #c9d1d9;
+    border-radius: 9px;
+    padding: 16px 18px;
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 12.8px;
+    white-space: pre-wrap;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+  .result .green { color: #7ee787; }
+  .result .dim { color: #8b949e; }
+  .verdict {
+    display: inline-block;
+    background: #dafbe1;
+    color: #116329;
+    border: 1px solid #aeeab8;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>ch3 实验：系统调用 trace 的实现</h1>
+    <p>课程：rCore 操作系统实验 · 第 3 章（多道程序与分时多任务）</p>
+    <p>源码：tg-rcore-tutorial-ch3 &nbsp;|&nbsp; 修改文件：<code style="color:#79c0ff">src/task.rs</code>、<code style="color:#79c0ff">src/main.rs</code></p>
+    <div class="badges">
+      <span class="badge ok">✓ 练习测例通过 7/7</span>
+      <span class="badge ok">✓ 基础测例通过 4/4</span>
+      <span class="badge">sys_trace ID = 410</span>
+      <span class="badge">cargo run --features exercise</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>一、实现思路</h2>
+    <p>
+      <code>trace</code> 需要知道“当前任务”的历史系统调用次数，属于每个任务各自的私有状态。
+      但本框架的 <code>tcbs</code> 数组是 <code>rust_main</code> 中的局部变量、直接分配在内核栈上，
+      32 个 TCB（每个自带 8 KiB 用户栈）已经几乎占满 272 KiB 内核栈，
+      <strong>不能</strong>再往 TCB 里塞一个较大的计数数组，否则会栈溢出。
+    </p>
+    <p>因此采用“全局统计表 + 当前任务下标”的方案：</p>
+    <ol>
+      <li>在 <code>task.rs</code> 中新增位于 <code>.bss</code> 的二维数组
+        <code>SYSCALL_COUNTS[任务下标][系统调用号]</code>，保存每个任务各自的调用次数；</li>
+      <li>主循环在每次 <code>execute()</code> 前调用 <code>set_current_task(i)</code>，标记当前任务；</li>
+      <li><code>TaskControlBlock::handle_syscall()</code> 在<strong>分发之前</strong>调用
+        <code>record_syscall(id.0)</code>，因此 trace 查询时“本次调用”也已被计入；</li>
+      <li>在 <code>main.rs</code> 的 <code>impl Trace</code> 中按 <code>trace_request</code>
+        实现读内存 / 写内存 / 查计数三种功能。</li>
+    </ol>
+    <p class="muted">改动共 3 个逻辑点（代码面板共 5 处，其中两处是模块引入与类型标注等配套小改动）。</p>
+  </section>
+
+  <section>
+    <h2>二、修改点总览</h2>
+    <table>
+      <thead>
+        <tr><th style="width:90px">编号</th><th style="width:210px">文件与行号</th><th>修改目的</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>修改 1</td>
+          <td><code>src/task.rs</code><br>第 21–94 行</td>
+          <td>新增全局系统调用计数设施：二维计数表、当前任务下标、<code>set_current_task</code> /
+            <code>record_syscall</code> / <code>syscall_count</code>，实现“每任务独立调用历史”。</td>
+        </tr>
+        <tr>
+          <td>修改 2</td>
+          <td><code>src/task.rs</code><br>第 166–171 行</td>
+          <td>在 <code>handle_syscall</code> 分发系统调用之前统计本次调用（含 trace 自身），
+            并为 <code>id</code> 补充类型标注以通过编译推断。</td>
+        </tr>
+        <tr>
+          <td>修改 3</td>
+          <td><code>src/main.rs</code><br>第 134–137 行</td>
+          <td>主循环每次切换到某任务用户态前记录任务下标，使计数归属正确任务。</td>
+        </tr>
+        <tr>
+          <td>修改 4</td>
+          <td><code>src/main.rs</code><br>第 220–221 行</td>
+          <td>在 <code>impls</code> 模块引入 <code>crate::task</code>，以便 trace 实现访问计数接口。</td>
+        </tr>
+        <tr>
+          <td>修改 5</td>
+          <td><code>src/main.rs</code><br>第 305–344 行</td>
+          <td>实现 <code>Trace</code>：<code>trace_request = 0/1/2/其他</code> 分别读字节、
+            写字节、查询调用次数、返回 -1。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、修改处源码（可直接截图）</h2>
+
+    <h3>修改 1 · src/task.rs 第 21–94 行：每任务系统调用计数设施</h3>
+    <p><strong>修改目的：</strong>为每个任务维护独立的系统调用次数表。计数表放在全局
+      <code>.bss</code> 中而非 TCB 内，避免 32 个 TCB 使内核栈溢出；
+      通过 <code>CURRENT_TASK</code> 记录当前任务，读写对应行。</p>
+    <div class="editor">
+      <div class="bar"><span>src/task.rs</span><span class="dots">● ● ●</span></div>
+<pre>
+<div class="row hl"><span class="ln">21</span><span class="tx">// ========== 练习：系统调用计数（trace 功能所需） ==========</span></div>
+<div class="row hl"><span class="ln">22</span><span class="tx">//</span></div>
+<div class="row hl"><span class="ln">23</span><span class="tx">// 为什么不在 `TaskControlBlock` 里直接放一个计数数组？</span></div>
+<div class="row hl"><span class="ln">24</span><span class="tx">// 因为 `rust_main` 中的 `tcbs` 数组是分配在内核栈上的局部变量，而 32 个 TCB</span></div>
+<div class="row hl"><span class="ln">25</span><span class="tx">// 本身（每个含 8 KiB 用户栈）已经占满了 272 KiB 的内核栈。若给每个 TCB 再加</span></div>
+<div class="row hl"><span class="ln">26</span><span class="tx">// 一个几百项的计数数组，会直接导致内核栈溢出。</span></div>
+<div class="row hl"><span class="ln">27</span><span class="tx">//</span></div>
+<div class="row hl"><span class="ln">28</span><span class="tx">// 因此这里用一个独立的全局二维数组 `SYSCALL_COUNTS`（位于 .bss 段）按</span></div>
+<div class="row hl"><span class="ln">29</span><span class="tx">// “任务下标 × 系统调用号”保存计数；主循环在切换到某任务前通过</span></div>
+<div class="row hl"><span class="ln">30</span><span class="tx">// `set_current_task` 记录当前任务下标，`handle_syscall` 与 trace 实现</span></div>
+<div class="row hl"><span class="ln">31</span><span class="tx">// 再通过该下标读写属于当前任务的那一行，从而做到“每个任务各自的调用历史”。</span></div>
+<div class="row hl"><span class="ln">32</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">33</span><span class="tx">/// 统计表支持的最大系统调用号（ch3 测例用到的 64/93/113/124/410 均在此范围内）。</span></div>
+<div class="row hl"><span class="ln">34</span><span class="tx">const MAX_SYSCALL_ID: usize = 512;</span></div>
+<div class="row hl"><span class="ln">35</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">36</span><span class="tx">/// 每个任务的系统调用次数统计表。</span></div>
+<div class="row hl"><span class="ln">37</span><span class="tx">///</span></div>
+<div class="row hl"><span class="ln">38</span><span class="tx">/// 第一维是任务下标（与 `rust_main` 中 `tcbs` 的下标一致），</span></div>
+<div class="row hl"><span class="ln">39</span><span class="tx">/// 第二维是系统调用号。使用 `u32` 既足够大（计数值不会溢出），</span></div>
+<div class="row hl"><span class="ln">40</span><span class="tx">/// 又比 `usize` 更省空间。</span></div>
+<div class="row hl"><span class="ln">41</span><span class="tx">static mut SYSCALL_COUNTS: [[u32; MAX_SYSCALL_ID]; crate::APP_CAPACITY] =</span></div>
+<div class="row hl"><span class="ln">42</span><span class="tx">    [[0; MAX_SYSCALL_ID]; crate::APP_CAPACITY];</span></div>
+<div class="row hl"><span class="ln">43</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">44</span><span class="tx">/// 当前正在运行的任务下标，由主循环在每次 `execute()` 之前设置。</span></div>
+<div class="row hl"><span class="ln">45</span><span class="tx">static mut CURRENT_TASK: usize = 0;</span></div>
+<div class="row hl"><span class="ln">46</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">47</span><span class="tx">/// 设置当前正在运行的任务下标。</span></div>
+<div class="row hl"><span class="ln">48</span><span class="tx">///</span></div>
+<div class="row hl"><span class="ln">49</span><span class="tx">/// 必须在切换到该任务的用户态之前调用，这样之后的系统调用统计</span></div>
+<div class="row hl"><span class="ln">50</span><span class="tx">/// 才能记到正确的任务名下。</span></div>
+<div class="row hl"><span class="ln">51</span><span class="tx">#[inline]</span></div>
+<div class="row hl"><span class="ln">52</span><span class="tx">pub fn set_current_task(index: usize) {</span></div>
+<div class="row hl"><span class="ln">53</span><span class="tx">    // 使用 `addr_of_mut!` 而不是 `&amp;mut`，避免在 edition 2024 下</span></div>
+<div class="row hl"><span class="ln">54</span><span class="tx">    // 触发 `static_mut_refs` 警告/错误。</span></div>
+<div class="row hl"><span class="ln">55</span><span class="tx">    unsafe { *core::ptr::addr_of_mut!(CURRENT_TASK) = index };</span></div>
+<div class="row hl"><span class="ln">56</span><span class="tx">}</span></div>
+<div class="row hl"><span class="ln">57</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">58</span><span class="tx">/// 读取当前正在运行的任务下标。</span></div>
+<div class="row hl"><span class="ln">59</span><span class="tx">#[inline]</span></div>
+<div class="row hl"><span class="ln">60</span><span class="tx">fn current_task_index() -&gt; usize {</span></div>
+<div class="row hl"><span class="ln">61</span><span class="tx">    unsafe { *core::ptr::addr_of!(CURRENT_TASK) }</span></div>
+<div class="row hl"><span class="ln">62</span><span class="tx">}</span></div>
+<div class="row hl"><span class="ln">63</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">64</span><span class="tx">/// 记录一次系统调用：把当前任务的该调用号计数加一。</span></div>
+<div class="row hl"><span class="ln">65</span><span class="tx">///</span></div>
+<div class="row hl"><span class="ln">66</span><span class="tx">/// `handle_syscall` 在真正分发系统调用之前调用它，因此</span></div>
+<div class="row hl"><span class="ln">67</span><span class="tx">/// `trace(2, id, _)` 查询时，本次 trace 调用本身也已经被计入，</span></div>
+<div class="row hl"><span class="ln">68</span><span class="tx">/// 这正是测例所要求的行为。</span></div>
+<div class="row hl"><span class="ln">69</span><span class="tx">#[inline]</span></div>
+<div class="row hl"><span class="ln">70</span><span class="tx">pub fn record_syscall(syscall_id: usize) {</span></div>
+<div class="row hl"><span class="ln">71</span><span class="tx">    // 超出统计表范围的调用号直接忽略（这些调用不在 ch3 测例中）。</span></div>
+<div class="row hl"><span class="ln">72</span><span class="tx">    if syscall_id &lt; MAX_SYSCALL_ID {</span></div>
+<div class="row hl"><span class="ln">73</span><span class="tx">        let task = current_task_index();</span></div>
+<div class="row hl"><span class="ln">74</span><span class="tx">        unsafe {</span></div>
+<div class="row hl"><span class="ln">75</span><span class="tx">            let counts = core::ptr::addr_of_mut!(SYSCALL_COUNTS);</span></div>
+<div class="row hl"><span class="ln">76</span><span class="tx">            // 饱和加法，避免极端情况下 u32 溢出回绕。</span></div>
+<div class="row hl"><span class="ln">77</span><span class="tx">            (*counts)[task][syscall_id] = (*counts)[task][syscall_id].saturating_add(1);</span></div>
+<div class="row hl"><span class="ln">78</span><span class="tx">        }</span></div>
+<div class="row hl"><span class="ln">79</span><span class="tx">    }</span></div>
+<div class="row hl"><span class="ln">80</span><span class="tx">}</span></div>
+<div class="row hl"><span class="ln">81</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">82</span><span class="tx">/// 查询当前任务的某个系统调用已经发生的次数。</span></div>
+<div class="row hl"><span class="ln">83</span><span class="tx">///</span></div>
+<div class="row hl"><span class="ln">84</span><span class="tx">/// 超出统计表范围时返回 0（表示从未调用过该编号的调用）。</span></div>
+<div class="row hl"><span class="ln">85</span><span class="tx">#[inline]</span></div>
+<div class="row hl"><span class="ln">86</span><span class="tx">pub fn syscall_count(syscall_id: usize) -&gt; usize {</span></div>
+<div class="row hl"><span class="ln">87</span><span class="tx">    if syscall_id &gt;= MAX_SYSCALL_ID {</span></div>
+<div class="row hl"><span class="ln">88</span><span class="tx">        return 0;</span></div>
+<div class="row hl"><span class="ln">89</span><span class="tx">    }</span></div>
+<div class="row hl"><span class="ln">90</span><span class="tx">    unsafe {</span></div>
+<div class="row hl"><span class="ln">91</span><span class="tx">        let counts = core::ptr::addr_of!(SYSCALL_COUNTS);</span></div>
+<div class="row hl"><span class="ln">92</span><span class="tx">        (*counts)[current_task_index()][syscall_id] as usize</span></div>
+<div class="row hl"><span class="ln">93</span><span class="tx">    }</span></div>
+<div class="row hl"><span class="ln">94</span><span class="tx">}</span></div>
+</pre>
+    </div>
+
+    <h3>修改 2 · src/task.rs 第 166–171 行：分发前统计本次系统调用</h3>
+    <p><strong>修改目的：</strong>所有系统调用在进入对应处理函数之前先记账，保证
+      <code>trace_request = 2</code> 查询时“本次 trace 调用”已被计入
+      （测例中第 1 次查询返回 1、第 2 次返回 2，最终为 7）。
+      同时为 <code>id</code> 显式标注 <code>SyscallId</code> 类型，供 <code>id.0</code> 使用。</p>
+    <div class="editor">
+      <div class="bar"><span>src/task.rs</span><span class="dots">● ● ●</span></div>
+<pre>
+<div class="row"><span class="ln">161</span><span class="tx">    pub fn handle_syscall(&amp;mut self) -&gt; SchedulingEvent {</span></div>
+<div class="row"><span class="ln">162</span><span class="tx">        use tg_syscall::{SyscallId as Id, SyscallResult as Ret};</span></div>
+<div class="row"><span class="ln">163</span><span class="tx">        use SchedulingEvent as Event;</span></div>
+<div class="row"><span class="ln">164</span><span class="tx"></span></div>
+<div class="row"><span class="ln">165</span><span class="tx">        // a7 寄存器存放 syscall ID</span></div>
+<div class="row hl"><span class="ln">166</span><span class="tx">        let id: SyscallId = self.ctx.a(7).into();</span></div>
+<div class="row hl"><span class="ln">167</span><span class="tx">        // 【练习改动】在分发之前先统计本次系统调用。</span></div>
+<div class="row hl"><span class="ln">168</span><span class="tx">        // 这样当 `trace(2, id, _)` 查询计数时，本次 trace 调用本身也已被计入，</span></div>
+<div class="row hl"><span class="ln">169</span><span class="tx">        // 满足“本次调用也计入统计”的约定（测例中 count_syscall(SYS_TRACE)</span></div>
+<div class="row hl"><span class="ln">170</span><span class="tx">        // 第一次返回 1，第二次返回 2……）。</span></div>
+<div class="row hl"><span class="ln">171</span><span class="tx">        record_syscall(id.0);</span></div>
+<div class="row"><span class="ln">172</span><span class="tx">        // a0-a5 寄存器存放系统调用参数</span></div>
+<div class="row"><span class="ln">173</span><span class="tx">        let args = [</span></div>
+<div class="row"><span class="ln">174</span><span class="tx">            self.ctx.a(0),</span></div>
+<div class="row"><span class="ln">175</span><span class="tx">            self.ctx.a(1),</span></div>
+<div class="row"><span class="ln">176</span><span class="tx">            self.ctx.a(2),</span></div>
+<div class="row"><span class="ln">177</span><span class="tx">            self.ctx.a(3),</span></div>
+<div class="row"><span class="ln">178</span><span class="tx">            self.ctx.a(4),</span></div>
+<div class="row"><span class="ln">179</span><span class="tx">            self.ctx.a(5),</span></div>
+<div class="row"><span class="ln">180</span><span class="tx">        ];</span></div>
+<div class="row"><span class="ln">181</span><span class="tx">        match tg_syscall::handle(Caller { entity: 0, flow: 0 }, id, args) {</span></div>
+</pre>
+    </div>
+
+    <h3>修改 3 · src/main.rs 第 134–142 行：切换任务前标记当前任务</h3>
+    <p><strong>修改目的：</strong>主循环在调用 <code>tcb.execute()</code> 前把当前任务下标写入全局变量，
+      使用户态随后触发的所有系统调用（trap → <code>handle_syscall</code>）都记到本任务名下，
+      从而每个任务拥有独立的调用历史。</p>
+    <div class="editor">
+      <div class="bar"><span>src/main.rs</span><span class="dots">● ● ●</span></div>
+<pre>
+<div class="row"><span class="ln">129</span><span class="tx">                // 【抢占式调度】设置时钟中断：12500 个时钟周期后触发</span></div>
+<div class="row"><span class="ln">130</span><span class="tx">                // 当 coop feature 启用时，跳过此步（协作式调度，不使用时钟中断）</span></div>
+<div class="row"><span class="ln">131</span><span class="tx">                #[cfg(not(feature = "coop"))]</span></div>
+<div class="row"><span class="ln">132</span><span class="tx">                tg_sbi::set_timer(time::read64() + 12500);</span></div>
+<div class="row"><span class="ln">133</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">134</span><span class="tx">                // 【练习改动】记录当前任务下标，供系统调用计数使用。</span></div>
+<div class="row hl"><span class="ln">135</span><span class="tx">                // 必须在 execute() 之前设置：之后用户态触发的所有 trap 都会在</span></div>
+<div class="row hl"><span class="ln">136</span><span class="tx">                // tcb.handle_syscall() 中通过这个下标把调用次数记到本任务名下。</span></div>
+<div class="row hl"><span class="ln">137</span><span class="tx">                task::set_current_task(i);</span></div>
+<div class="row"><span class="ln">138</span><span class="tx"></span></div>
+<div class="row"><span class="ln">139</span><span class="tx">                // 切换到 U-mode 执行用户程序</span></div>
+<div class="row"><span class="ln">140</span><span class="tx">                // execute() 会恢复用户寄存器并执行 sret</span></div>
+<div class="row"><span class="ln">141</span><span class="tx">                // 当用户程序触发 Trap 后返回到这里</span></div>
+<div class="row"><span class="ln">142</span><span class="tx">                unsafe { tcb.execute() };</span></div>
+</pre>
+    </div>
+
+    <h3>修改 4 · src/main.rs 第 220–221 行：引入 task 模块</h3>
+    <p><strong>修改目的：</strong><code>Trace</code> 的实现位于 <code>mod impls</code> 内，
+      需要访问 <code>task::syscall_count</code>，因此在此处引入任务模块。</p>
+    <div class="editor">
+      <div class="bar"><span>src/main.rs</span><span class="dots">● ● ●</span></div>
+<pre>
+<div class="row"><span class="ln">217</span><span class="tx">mod impls {</span></div>
+<div class="row"><span class="ln">218</span><span class="tx">    use tg_syscall::*;</span></div>
+<div class="row"><span class="ln">219</span><span class="tx"></span></div>
+<div class="row hl"><span class="ln">220</span><span class="tx">    // 【练习改动】引入任务模块，以访问系统调用次数统计表。</span></div>
+<div class="row hl"><span class="ln">221</span><span class="tx">    use crate::task;</span></div>
+<div class="row"><span class="ln">222</span><span class="tx"></span></div>
+<div class="row"><span class="ln">223</span><span class="tx">    /// 控制台实现：通过 SBI 逐字符输出</span></div>
+<div class="row"><span class="ln">224</span><span class="tx">    pub struct Console;</span></div>
+</pre>
+    </div>
+
+    <h3>修改 5 · src/main.rs 第 305–344 行：Trace 系统调用实现</h3>
+    <p><strong>修改目的：</strong>按实验约定实现三种功能：
+      <code>0</code> 读取 <code>id</code> 地址处一个字节；<code>1</code> 把 <code>data</code>
+      的最低字节写到 <code>id</code> 地址；<code>2</code> 返回当前任务对编号 <code>id</code>
+      的调用次数；其他值返回 <code>-1</code>。本章无地址空间隔离，按实验要求直接
+      用裸指针读写用户内存，不做安全检查。</p>
+    <div class="editor">
+      <div class="bar"><span>src/main.rs</span><span class="dots">● ● ●</span></div>
+<pre>
+<div class="row hl"><span class="ln">305</span><span class="tx">    /// Trace 系统调用实现</span></div>
+<div class="row hl"><span class="ln">306</span><span class="tx">    ///</span></div>
+<div class="row hl"><span class="ln">307</span><span class="tx">    /// `trace` 通过 `trace_request` 区分三种功能：</span></div>
+<div class="row hl"><span class="ln">308</span><span class="tx">    /// - `0`：读取当前任务 `id` 地址处的一个字节（`id` 视为 `*const u8`），</span></div>
+<div class="row hl"><span class="ln">309</span><span class="tx">    ///   忽略 `data`，返回该字节值；</span></div>
+<div class="row hl"><span class="ln">310</span><span class="tx">    /// - `1`：把 `data` 的最低字节写入当前任务的 `id` 地址（`id` 视为 `*mut u8`），</span></div>
+<div class="row hl"><span class="ln">311</span><span class="tx">    ///   返回 0；</span></div>
+<div class="row hl"><span class="ln">312</span><span class="tx">    /// - `2`：返回当前任务对编号为 `id` 的系统调用的调用次数，</span></div>
+<div class="row hl"><span class="ln">313</span><span class="tx">    ///   本次 trace 调用已经由 `TaskControlBlock::handle_syscall` 预先计入；</span></div>
+<div class="row hl"><span class="ln">314</span><span class="tx">    /// - 其他值：返回 -1。</span></div>
+<div class="row hl"><span class="ln">315</span><span class="tx">    ///</span></div>
+<div class="row hl"><span class="ln">316</span><span class="tx">    /// 注意：本章尚未实现地址空间隔离，内核可以直接访问用户内存，</span></div>
+<div class="row hl"><span class="ln">317</span><span class="tx">    /// 因此读写用户地址只需简单的裸指针解引用。按实验要求不实现安全检查，</span></div>
+<div class="row hl"><span class="ln">318</span><span class="tx">    /// 传错地址可能导致崩溃。</span></div>
+<div class="row hl"><span class="ln">319</span><span class="tx">    impl Trace for SyscallContext {</span></div>
+<div class="row hl"><span class="ln">320</span><span class="tx">        #[inline]</span></div>
+<div class="row hl"><span class="ln">321</span><span class="tx">        fn trace(</span></div>
+<div class="row hl"><span class="ln">322</span><span class="tx">            &amp;self,</span></div>
+<div class="row hl"><span class="ln">323</span><span class="tx">            _caller: Caller,</span></div>
+<div class="row hl"><span class="ln">324</span><span class="tx">            trace_request: usize,</span></div>
+<div class="row hl"><span class="ln">325</span><span class="tx">            id: usize,</span></div>
+<div class="row hl"><span class="ln">326</span><span class="tx">            data: usize,</span></div>
+<div class="row hl"><span class="ln">327</span><span class="tx">        ) -&gt; isize {</span></div>
+<div class="row hl"><span class="ln">328</span><span class="tx">            match trace_request {</span></div>
+<div class="row hl"><span class="ln">329</span><span class="tx">                // 功能 0：读取用户内存中的一个字节。</span></div>
+<div class="row hl"><span class="ln">330</span><span class="tx">                // `id` 是用户态传入的指针值，因此需要 unsafe 解引用。</span></div>
+<div class="row hl"><span class="ln">331</span><span class="tx">                0 =&gt; unsafe { core::ptr::read_volatile(id as *const u8) as isize },</span></div>
+<div class="row hl"><span class="ln">332</span><span class="tx">                // 功能 1：向用户内存写入一个字节（只取 data 的最低字节）。</span></div>
+<div class="row hl"><span class="ln">333</span><span class="tx">                1 =&gt; {</span></div>
+<div class="row hl"><span class="ln">334</span><span class="tx">                    unsafe { core::ptr::write_volatile(id as *mut u8, data as u8) };</span></div>
+<div class="row hl"><span class="ln">335</span><span class="tx">                    0</span></div>
+<div class="row hl"><span class="ln">336</span><span class="tx">                }</span></div>
+<div class="row hl"><span class="ln">337</span><span class="tx">                // 功能 2：查询当前任务某系统调用的历史调用次数。</span></div>
+<div class="row hl"><span class="ln">338</span><span class="tx">                // 计数已在 handle_syscall 分发前完成，所以包含本次 trace 调用。</span></div>
+<div class="row hl"><span class="ln">339</span><span class="tx">                2 =&gt; task::syscall_count(id) as isize,</span></div>
+<div class="row hl"><span class="ln">340</span><span class="tx">                // 其他请求：按约定返回 -1。</span></div>
+<div class="row hl"><span class="ln">341</span><span class="tx">                _ =&gt; -1,</span></div>
+<div class="row hl"><span class="ln">342</span><span class="tx">            }</span></div>
+<div class="row hl"><span class="ln">343</span><span class="tx">        }</span></div>
+<div class="row hl"><span class="ln">344</span><span class="tx">    }</span></div>
+</pre>
+    </div>
+
+    <div class="todo">
+      <strong>为什么测例要求“本次 trace 调用也计入”？</strong>
+      <br>
+      用户程序 <code>ch3_trace.rs</code> 依次断言：<code>count_syscall(SYS_TRACE)</code>
+      第 1 次返回 1、第 2 次返回 2，最后返回 7。只有把 trace 自身在
+      <code>handle_syscall</code> 中先记账、再分发，才能得到这个序列。
+    </div>
+  </section>
+
+  <section>
+    <h2>四、测试结果</h2>
+    <p>执行 <code>./test.sh exercise</code>，QEMU 运行输出（节选）：</p>
+    <div class="result"><span class="dim">[ INFO] load app0 to 0x80400000
+[ INFO] load app1 to 0x80600000
+[ INFO] load app2 to 0x80800000</span>
+
+get_time OK! 36
+current time_msec = 38
+time_msec = 142 after sleeping 100 ticks, delta = 104ms!
+<span class="green">Test sleep1 passed!</span>
+<span class="dim">[ INFO] app1 exit with code 0</span>
+string from task trace test
+<span class="green">Test trace OK!</span>
+<span class="dim">[ INFO] app2 exit with code 0</span>
+<span class="green">Test sleep OK!</span>
+<span class="dim">[ INFO] app0 exit with code 0</span>
+
+========== Testing ch3 exercise ==========
+Expected patterns: 7, Not expected: 0
+
+[PASS] found &lt;get_time OK! (\d+)&gt;
+[PASS] found &lt;Test sleep OK!&gt;
+[PASS] found &lt;current time_msec = (\d+)&gt;
+[PASS] found &lt;time_msec = (\d+) after sleeping (\d+) ticks, delta = (\d+)ms!&gt;
+[PASS] found &lt;Test sleep1 passed!&gt;
+[PASS] found &lt;string from task trace test&gt;
+[PASS] found &lt;Test trace OK!&gt;
+
+<span class="green">Test PASSED: 7/7</span></div>
+
+    <p style="margin-top:16px">
+      <span class="verdict">✓ ch3 练习测试通过</span>
+      &nbsp;&nbsp;
+      <span class="verdict">✓ ch3 基础测试 4/4 通过</span>
+    </p>
+    <p class="muted">基础测试确认新增的计数逻辑未影响原有的任务切换、yield 与 write 功能。</p>
+  </section>
+
+  <section>
+    <h2>五、说明</h2>
+    <ul>
+      <li>仅修改了 <code>src/task.rs</code> 与 <code>src/main.rs</code>，未改动 <code>Cargo.toml</code>、
+        构建脚本与用户程序。</li>
+      <li>所有新增代码均带有详细注释，标明修改目的与实现原因。</li>
+      <li><code>trace_request = 0/1</code> 直接解引用用户地址，本章尚无地址隔离，
+        符合实验讲义“不要求安全检查”的说明。</li>
+      <li>计数表范围取 <code>512</code>，覆盖 ch3 测例用到的系统调用号（64、93、113、124、410）；
+        超出范围查询返回 0。</li>
+    </ul>
+  </section>
+
+  <footer>tg-rcore-tutorial-ch3 · sys_trace 实验报告</footer>
+</div>
+</body>
+</html>

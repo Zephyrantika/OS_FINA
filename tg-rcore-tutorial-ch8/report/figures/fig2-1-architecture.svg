@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-label="tg-rcore-tutorial-ch8 内核分层架构图">
+  <title>图 2-1 tg-rcore-tutorial-ch8 内核分层架构</title>
+  <style>
+    .th { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; font-weight: 500; fill: #171717; }
+    .ts { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; font-weight: 400; fill: #52525B; }
+    .bt { fill: #004D26; }
+    .box { fill: #F7F7F8; stroke: #D9D9DE; stroke-width: 1; }
+    .box-brand { fill: #E5FFF2; stroke: #0FDC78; stroke-width: 1.5; }
+    .badge { fill: #EFEFF2; stroke: #D9D9DE; stroke-width: 1; }
+    .boundary { fill: none; stroke: #D9D9DE; stroke-width: 1; stroke-dasharray: 5 4; }
+    .arr { stroke: #52525B; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect x="0" y="0" width="720" height="440" fill="#FFFFFF"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#52525B"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="24" width="300" height="52" rx="8" class="box"/>
+  <text x="190" y="48" text-anchor="middle" class="th">用户态 initproc / shell</text>
+  <text x="190" y="66" text-anchor="middle" class="ts">进程树根 / 命令解释器</text>
+
+  <rect x="380" y="24" width="300" height="52" rx="8" class="box"/>
+  <text x="530" y="48" text-anchor="middle" class="th">用户库 syscall 封装</text>
+  <text x="530" y="66" text-anchor="middle" class="ts">ecall 陷入内核</text>
+
+  <rect x="40" y="108" width="640" height="52" rx="8" class="box"/>
+  <text x="360" y="132" text-anchor="middle" class="th">用户接口层：tg-syscall</text>
+  <text x="360" y="150" text-anchor="middle" class="ts">SyscallId 常量 + trait 分发（init_* 注册）</text>
+
+  <text x="40" y="184" class="ts">内核层</text>
+  <rect x="24" y="192" width="672" height="140" rx="12" class="boundary"/>
+
+  <rect x="40" y="232" width="116" height="80" rx="8" class="box-brand"/>
+  <text x="98" y="262" text-anchor="middle" class="th bt">处理机管理</text>
+  <text x="98" y="282" text-anchor="middle" class="ts bt">P/T 双层管理</text>
+
+  <rect x="170" y="232" width="116" height="80" rx="8" class="box"/>
+  <text x="228" y="262" text-anchor="middle" class="th">存储器管理</text>
+  <text x="228" y="282" text-anchor="middle" class="ts">Sv39 + buddy</text>
+
+  <rect x="300" y="232" width="116" height="80" rx="8" class="box"/>
+  <text x="358" y="262" text-anchor="middle" class="th">同步与信号</text>
+  <text x="358" y="282" text-anchor="middle" class="ts">Mutex / Sem</text>
+
+  <rect x="430" y="232" width="116" height="80" rx="8" class="box"/>
+  <text x="488" y="262" text-anchor="middle" class="th">设备管理</text>
+  <text x="488" y="282" text-anchor="middle" class="ts">VirtIO + SBI</text>
+
+  <rect x="560" y="232" width="116" height="80" rx="8" class="box"/>
+  <text x="618" y="262" text-anchor="middle" class="th">文件系统</text>
+  <text x="618" y="282" text-anchor="middle" class="ts">easy-fs + Fd</text>
+
+  <rect x="40" y="364" width="640" height="52" rx="8" class="box"/>
+  <text x="360" y="388" text-anchor="middle" class="th">QEMU virt 硬件平台</text>
+  <text x="360" y="406" text-anchor="middle" class="ts">RISC-V64 · 48 MiB · VirtIO MMIO 0x1000_1000</text>
+
+  <path class="arr" d="M190 76 V108" marker-end="url(#arrow)"/>
+  <path class="arr" d="M530 76 V108" marker-end="url(#arrow)"/>
+  <path class="arr" d="M98 160 V232" marker-end="url(#arrow)"/>
+  <path class="arr" d="M618 160 V232" marker-end="url(#arrow)"/>
+  <path class="arr" d="M228 312 V364" marker-end="url(#arrow)"/>
+  <path class="arr" d="M488 312 V364" marker-end="url(#arrow)"/>
+
+  <rect x="236" y="336" width="48" height="18" rx="9" class="badge"/>
+  <text x="260" y="349" text-anchor="middle" class="ts">页表</text>
+  <rect x="496" y="336" width="52" height="18" rx="9" class="badge"/>
+  <text x="522" y="349" text-anchor="middle" class="ts">MMIO</text>
+</svg>
